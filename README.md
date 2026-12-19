@@ -1,4 +1,4 @@
-# skills
+# BitForger's Skills (bits)
 
 Agent skills for Claude Code and other agents that read `SKILL.md`.
 
