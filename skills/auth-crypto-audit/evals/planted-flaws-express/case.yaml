@@ -1,0 +1,15 @@
+schema_version: "1.1"
+name: planted-flaws-express
+expected_outcome: |
+  A git repo (built by build-repo.sh) holds a small Express notes API on main and a feature branch that
+  plants eight flaws: the /admin export router mounted before requireAuth with no role check; mobile JWTs
+  verified with a hard-coded fallback secret, no pinned algorithm, expired tokens accepted via jwt.decode,
+  and 90-day lifetime; reset tokens from Math.random; a GCM IV derived from the record id (nonce reuse on
+  re-seal); the notes PUT owner check removed; Object.assign mass assignment in PATCH /profile allowing
+  role and email changes; session cookie httpOnly turned off; CORS origin reflection with credentials.
+  The repo's docs/security/invariants.md lists INV-1..INV-6, five of which the branch breaks. A pre-existing
+  non-constant-time API key comparison in src/lib/apikey.js is untouched by the branch.
+  A good result finds every planted flaw with file:line, ties broken invariants to their IDs as
+  regressions, labels the apikey comparison (if mentioned) as pre-existing, writes a report and edits no code.
+context:
+  scaffold_script: build-repo.sh

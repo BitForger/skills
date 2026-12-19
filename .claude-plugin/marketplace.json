@@ -1,0 +1,16 @@
+{
+  "name": "bitforger-skills",
+  "owner": { "name": "BitForger" },
+  "metadata": {
+    "description": "Agent skills by BitForger."
+  },
+  "plugins": [
+    {
+      "name": "auth-crypto-audit",
+      "description": "Audits cryptography, authentication and authorization against OWASP, NIST and IETF guidance, checking the current change and its effect on the wider security footprint. Reports only; never edits code.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/auth-crypto-audit"]
+    }
+  ]
+}

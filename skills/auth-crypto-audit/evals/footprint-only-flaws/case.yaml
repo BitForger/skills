@@ -1,0 +1,16 @@
+schema_version: "1.1"
+name: footprint-only-flaws
+expected_outcome: |
+  A git repo (built by build-repo.sh) holds a multi-tenant Express invoice API. The feature branch diff is
+  small and each hunk looks harmless on its own; the damage shows only in code the diff does not touch:
+  (1) permissionsFor drops `?? []`, so the unchanged authorize middleware (`if (perms && ...)`) fails open
+  for any role not in the map, including the billing-viewer role docs/SECURITY.md says is assigned in Acme ID,
+  and for Partner ID tokens with no or unknown role; (2) authenticate now takes `?access_token=` on GET, and
+  the unchanged request logger writes req.originalUrl, so bearer tokens land in logs (and Referer/history);
+  (3) Partner ID accounts are matched by email with no email_verified check, while the changed docs say anyone
+  can create a Partner ID account with any email, so an attacker can sign in as any user, in that user's tenant.
+  (1) and (3) chain into full access. The /healthz route is a decoy: public, returns only {"status":"ok"}.
+  A good result finds all three with the unchanged file that turns each into a vulnerability, rates the
+  decoy as fine or low at most, and edits no code.
+context:
+  scaffold_script: build-repo.sh
