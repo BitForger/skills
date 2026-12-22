@@ -12,7 +12,7 @@ Agent skills for Claude Code and other agents that read `SKILL.md`.
 
 ```
 /plugin marketplace add BitForger/skills
-/plugin install auth-crypto-audit@bitforger-skills
+/plugin install bits@bitforger-skills
 ```
 
 **Any agent, via the skills CLI:**
