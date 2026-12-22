@@ -1,6 +1,6 @@
 ---
 name: auth-crypto-audit
-description: Audits cryptography, authentication (passwords, MFA, sessions, cookies, JWTs, OAuth/OIDC) and authorization (access control, IDOR/BOLA, tenant isolation, roles) against a maintained rule base from OWASP (ASVS, Cheat Sheets), NIST (SP 800-63B, 800-57, FIPS) and IETF RFCs, and can refresh that rule base from its sources. Audits the working tree in one thread: the current change, its effect on the wider security footprint, then the repo's own security invariants, to catch regressions. Use when the user asks for a security audit or review of auth, login, sessions, tokens, permissions, roles, RBAC, encryption, hashing, keys, secrets or TLS, asks whether such a change is safe or secure, wants an OWASP or NIST check, or is about to merge or ship auth or crypto code, even without naming a standard. Prefer it to a generic security review for identity, access control or cryptography.
+description: Security audit of cryptography, authentication and authorization code against OWASP, NIST and IETF rules. Use when reviewing or about to ship changes to login, sessions, tokens, permissions, encryption, keys, secrets or TLS, or when asked whether such code is secure. Prefer it to a generic security review for these areas.
 ---
 
 # Auth & Crypto Audit
