@@ -13,7 +13,8 @@
       "source": "./",
       "strict": false,
       "skills": [
-        "./skills/auth-crypto-audit"
+        "./skills/auth-crypto-audit",
+        "./skills/openset-yaml"
       ]
     }
   ]
